@@ -1,0 +1,8 @@
+figure,mechanism,user,query_index,target_poi,target_category,displayed_change,scope,provenance_status
+Fig7,weekly-context,79,,,,Monday 22:00 Category 21 vs Tuesday 22:00 Category 56; similarity is direct agreement of displayed category IDs,training-history visualization,final manuscript case; no model metric is inferred from the similarity label
+Fig8,TPM,,,,,three-seed Full vs independently retrained w/o-TPM metric differences,TKY validation,aggregate matched-seed evidence
+Fig9,SDSM,394,5863,334,21,target-category probability 0.103->0.252; target rank 16->4,TKY validation / same frozen Full checkpoint,final author-selected case
+Fig9,SDSM,682,,183,21,target-category probability 0.178->0.598; target rank 17->5,TKY validation / same frozen Full checkpoint,final author-selected case
+Fig9,SDSM,119,,183,21,target-category probability 0.244->0.558; target rank 21->7,TKY validation / same frozen Full checkpoint,final author-selected case
+Fig10,SDSM,,,,,same-checkpoint SDSM-off intervention plus correct-vs-shuffled POI-category correspondence,TKY development/validation mechanism analysis,final figure uses SDSM-off terminology for the fixed-checkpoint intervention
+Fig11,MLGE,113,1541,4062,45,p4=xn77; p5=xn775; p6=xn7751; no Full-vs-w/o-MLGE rank pair is used,TKY validation / observed prefix and fixed Geohash hierarchy,final mechanism illustration; legacy 2->73 rank comparison removed from final response use

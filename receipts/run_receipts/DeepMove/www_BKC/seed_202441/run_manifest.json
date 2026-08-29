@@ -1,0 +1,31 @@
+{
+  "causal_audit": {
+    "full_vs_truncated_max_abs_diff": 1.7881393432617188e-07,
+    "future_mutation_max_abs_diff": 0.0,
+    "future_mutation_tolerance": 1e-06,
+    "padding_mutation_max_abs_diff": 3.3542513847351074e-05,
+    "passed": true,
+    "sequence_length": 93,
+    "shape_change_tolerance": 0.0001,
+    "target_length": 5,
+    "tested_absolute_position": 88
+  },
+  "dataset": "www_BKC",
+  "diagnostic_only": false,
+  "implementation_note": "repository adapted implementation",
+  "initial_parameter_sha256": "5475637cb8ab3a05f03e752f675dd0152e1d9594e81e411b8132ab3fc79ab7d1",
+  "max_eval_batches": null,
+  "max_train_batches": null,
+  "model": "DeepMove",
+  "parameters": 3517218,
+  "protocol": "strict_causal_exact_fullrank_baseline_v2",
+  "query_counts": {
+    "test": null,
+    "train": 27329,
+    "val": 8422
+  },
+  "seed": 202441,
+  "selection_metric": "exact_full_candidate_mrr",
+  "test_loaded": false,
+  "valid_catalog_id_zero_unfrozen": true
+}

@@ -1,0 +1,25 @@
+{
+  "best_epoch": 17,
+  "checkpoint": "best_model.pt",
+  "checkpoint_bytes": 24099875,
+  "checkpoint_sha256": "976ddcee0578d7ffa2b6bdccf8fe955a774c910103a6ecd10aba5144e67732e5",
+  "dataset": "www_WEE",
+  "diagnostic_only": false,
+  "model": "LSTM",
+  "protocol": "strict_causal_exact_fullrank_baseline_v2",
+  "seed": 202445,
+  "test_loaded": false,
+  "training_complete": true,
+  "validation_metrics": {
+    "acc@1": 0.27796979309691777,
+    "hr@10": 0.5498792670801572,
+    "hr@20": 0.620188438047441,
+    "hr@5": 0.47298896832536336,
+    "mrr": 0.37000314495486686,
+    "mrr@20": 0.36648340583335565,
+    "ndcg@10": 0.40655589784900753,
+    "ndcg@20": 0.4243778039776935,
+    "ndcg@5": 0.38164817584289745,
+    "num_queries": 21121
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "causal_audit": {
+    "full_vs_truncated_max_abs_diff": 0.0,
+    "future_mutation_max_abs_diff": 0.0,
+    "future_mutation_tolerance": 1e-06,
+    "padding_mutation_max_abs_diff": 2.384185791015625e-07,
+    "passed": true,
+    "sequence_length": 38,
+    "shape_change_tolerance": 0.0001,
+    "target_length": 2,
+    "tested_absolute_position": 36
+  },
+  "dataset": "www_TKY",
+  "diagnostic_only": false,
+  "implementation_note": "repository adapted implementation",
+  "initial_parameter_sha256": "8a7561f2f6c2f832ab4909fa1abed80b16c2bb8c25026dfc4268a8bd004c3984",
+  "max_eval_batches": null,
+  "max_train_batches": null,
+  "model": "LSTM",
+  "parameters": 7089065,
+  "protocol": "strict_causal_exact_fullrank_baseline_v2",
+  "query_counts": {
+    "test": null,
+    "train": 36062,
+    "val": 11998
+  },
+  "seed": 202432,
+  "selection_metric": "exact_full_candidate_mrr",
+  "test_loaded": false,
+  "valid_catalog_id_zero_unfrozen": true
+}

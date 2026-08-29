@@ -1,0 +1,24 @@
+{
+  "checkpoint_sha256": "1e6eb390d68b7ae7b8a3eb7e48e61078ba2aa324317e4dfca4294628e957b3b9",
+  "dataset": "www_WEE",
+  "model": "DeepMove",
+  "protocol": "strict_causal_exact_fullrank_baseline_v2",
+  "seed": 202447,
+  "test_evaluation_only": true,
+  "test_file_sha256": "a3ca596ae6d6fda95e61a6c7fa81b33cc28eb6d34fa2d77d1a7484bb8a5d14c4",
+  "test_metrics": {
+    "acc@1": 0.22226691336175688,
+    "hr@10": 0.4660928324350414,
+    "hr@20": 0.5296034108277693,
+    "hr@5": 0.39666961628187597,
+    "mrr": 0.30463202242234827,
+    "mrr@20": 0.30104062469000004,
+    "ndcg@10": 0.3370605740869512,
+    "ndcg@20": 0.35313662647699917,
+    "ndcg@5": 0.31460827534405894,
+    "num_queries": 24862
+  },
+  "validation_replay_abs_diff": 0.0,
+  "validation_replay_mrr": 0.35911624483897087,
+  "validation_sealed_mrr": 0.35911624483897087
+}

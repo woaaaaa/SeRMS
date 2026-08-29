@@ -1,0 +1,25 @@
+{
+  "best_epoch": 10,
+  "checkpoint": "best_model.pt",
+  "checkpoint_bytes": 14073973,
+  "checkpoint_sha256": "3c56d3892a0ba8a298c5afc0b1cfb948fe6bc44fb70f4de4a21f315d3a79d8fb",
+  "dataset": "www_BKC",
+  "diagnostic_only": false,
+  "model": "DeepMove",
+  "protocol": "strict_causal_exact_fullrank_baseline_v2",
+  "seed": 202440,
+  "test_loaded": false,
+  "training_complete": true,
+  "validation_metrics": {
+    "acc@1": 0.66967466160057,
+    "hr@10": 0.8590596057943481,
+    "hr@20": 0.8686772738066968,
+    "hr@5": 0.8399430064117787,
+    "mrr": 0.743162697428001,
+    "mrr@20": 0.7426883573207921,
+    "ndcg@10": 0.7710664281521633,
+    "ndcg@20": 0.7735145892843273,
+    "ndcg@5": 0.764820215970373,
+    "num_queries": 8422
+  }
+}

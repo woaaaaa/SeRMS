@@ -1,0 +1,10 @@
+parameter,value,seed_202764_mrr,seed_202765_mrr,mean_mrr,sample_std,scope
+beta_sem,0.1,0.327007997040,0.324829694361,0.325918845700,0.001540292596,result-producing two-seed local sensitivity
+beta_sem,0.2,0.326240279638,0.324302412709,0.325271346173,0.001370278847,result-producing two-seed local sensitivity
+beta_sem,0.4,0.325447850568,0.323007236366,0.324227543467,0.001725774852,result-producing two-seed local sensitivity
+beta_hist,0.2,0.323477411908,0.324225347821,0.323851379864,0.000528870556,result-producing two-seed local sensitivity
+beta_hist,0.4,0.326240279638,0.324302412709,0.325271346173,0.001370278847,result-producing two-seed local sensitivity
+beta_hist,0.8,0.319829588020,0.315862829447,0.317846208733,0.002804921887,result-producing two-seed local sensitivity
+gamma,10,0.326317161011,,,0.326317161011,,one-seed diagnostic because the 10/25/50 curve is nearly flat
+gamma,25,0.326240279638,,,0.326240279638,,one-seed diagnostic because the 10/25/50 curve is nearly flat
+gamma,50,0.327030962616,,,0.327030962616,,one-seed diagnostic because the 10/25/50 curve is nearly flat

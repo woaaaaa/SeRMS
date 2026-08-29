@@ -1,0 +1,24 @@
+{
+  "checkpoint_sha256": "217e9a51ca214fec3e0e5da9e2c0910075c95a9610360e52adb9f7dc5dfb641f",
+  "dataset": "www_GOW",
+  "model": "LSTM",
+  "protocol": "strict_causal_exact_fullrank_baseline_v2",
+  "seed": 202453,
+  "test_evaluation_only": true,
+  "test_file_sha256": "0b90c178861f7b0c74a51a4fabe740943fca4723fdcdf87a8e378168e27bbc7d",
+  "test_metrics": {
+    "acc@1": 0.12256426531259917,
+    "hr@10": 0.33024436686766107,
+    "hr@20": 0.3888416375753729,
+    "hr@5": 0.2675595049190733,
+    "mrr": 0.1916450398551192,
+    "mrr@20": 0.1880984378287169,
+    "ndcg@10": 0.21879571016640278,
+    "ndcg@20": 0.23362689907425843,
+    "ndcg@5": 0.19849489899674935,
+    "num_queries": 78775
+  },
+  "validation_replay_abs_diff": 0.0,
+  "validation_replay_mrr": 0.2244354014745088,
+  "validation_sealed_mrr": 0.2244354014745088
+}

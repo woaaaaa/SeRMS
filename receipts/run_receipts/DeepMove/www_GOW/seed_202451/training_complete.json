@@ -1,0 +1,25 @@
+{
+  "best_epoch": 19,
+  "checkpoint": "best_model.pt",
+  "checkpoint_bytes": 176990709,
+  "checkpoint_sha256": "1e0503b29b2361dff4031170f797e98454cc4f51d8910b762a0b6257c0cbaca6",
+  "dataset": "www_GOW",
+  "diagnostic_only": false,
+  "model": "DeepMove",
+  "protocol": "strict_causal_exact_fullrank_baseline_v2",
+  "seed": 202451,
+  "test_loaded": false,
+  "training_complete": true,
+  "validation_metrics": {
+    "acc@1": 0.1395019807583475,
+    "hr@10": 0.3560734681277975,
+    "hr@20": 0.4101070123990328,
+    "hr@5": 0.2936281319133611,
+    "mrr": 0.21211784404413128,
+    "mrr@20": 0.2087386768966072,
+    "ndcg@10": 0.24099709154159218,
+    "ndcg@20": 0.2547039174230916,
+    "ndcg@5": 0.2207296345556223,
+    "num_queries": 77748
+  }
+}

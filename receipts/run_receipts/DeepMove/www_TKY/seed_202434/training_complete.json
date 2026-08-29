@@ -1,0 +1,25 @@
+{
+  "best_epoch": 12,
+  "checkpoint": "best_model.pt",
+  "checkpoint_bytes": 39543413,
+  "checkpoint_sha256": "6dd82c25010e46204b3d997aada91b88c06ba6de0848dccd1b35d0e2481ae677",
+  "dataset": "www_TKY",
+  "diagnostic_only": false,
+  "model": "DeepMove",
+  "protocol": "strict_causal_exact_fullrank_baseline_v2",
+  "seed": 202434,
+  "test_loaded": false,
+  "training_complete": true,
+  "validation_metrics": {
+    "acc@1": 0.20286714452408736,
+    "hr@10": 0.4777462910485081,
+    "hr@20": 0.5445074179029838,
+    "hr@5": 0.3939823303883981,
+    "mrr": 0.29332152800797706,
+    "mrr@20": 0.2894317579890208,
+    "ndcg@10": 0.33071930262438354,
+    "ndcg@20": 0.34761536352726174,
+    "ndcg@5": 0.3034973083835431,
+    "num_queries": 11998
+  }
+}

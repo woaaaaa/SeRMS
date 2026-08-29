@@ -1,0 +1,11 @@
+{
+  "full_vs_truncated_max_abs_diff": 1.7881393432617188e-07,
+  "future_mutation_max_abs_diff": 0.0,
+  "future_mutation_tolerance": 1e-06,
+  "padding_mutation_max_abs_diff": 3.113597631454468e-05,
+  "passed": true,
+  "sequence_length": 35,
+  "shape_change_tolerance": 0.0001,
+  "target_length": 2,
+  "tested_absolute_position": 33
+}

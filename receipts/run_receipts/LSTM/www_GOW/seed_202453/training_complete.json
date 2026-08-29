@@ -1,0 +1,25 @@
+{
+  "best_epoch": 17,
+  "checkpoint": "best_model.pt",
+  "checkpoint_bytes": 123972534,
+  "checkpoint_sha256": "217e9a51ca214fec3e0e5da9e2c0910075c95a9610360e52adb9f7dc5dfb641f",
+  "dataset": "www_GOW",
+  "diagnostic_only": false,
+  "model": "LSTM",
+  "protocol": "strict_causal_exact_fullrank_baseline_v2",
+  "seed": 202453,
+  "test_loaded": false,
+  "training_complete": true,
+  "validation_metrics": {
+    "acc@1": 0.14865977259865207,
+    "hr@10": 0.37509646550393577,
+    "hr@20": 0.4333359057467716,
+    "hr@5": 0.30897257807274786,
+    "mrr": 0.2244354014745088,
+    "mrr@20": 0.2209623824510283,
+    "ndcg@10": 0.2545806937614277,
+    "ndcg@20": 0.26937681167498845,
+    "ndcg@5": 0.2331286985346467,
+    "num_queries": 77748
+  }
+}

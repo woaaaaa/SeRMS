@@ -1,0 +1,8 @@
+record_type,dataset,method,seed,metric,runs_audited,runs_with_any_tie,runs_with_cutoff_tie,runs_with_metric_difference,changed_queries,num_queries,strict_value,torch_topk_value,strict_mean_x100,strict_sd_x100,topk_mean_x100,topk_sd_x100,displayed_value_changed
+summary,GOW,,,,33,33,1,1,1,,,,,,,,,NO
+summary,WEE,,,,33,33,0,0,0,,,,,,,,,NO
+summary,BKC,,,,33,30,0,0,0,,,,,,,,,NO
+summary,TKY,,,,33,33,1,1,1,,,,,,,,,NO
+summary,ALL,,,,132,129,2,2,2,,,,,,,,,NO
+exception,GOW,SimCSE,42,A@20,,,,,,1,78775,0.3708029197080292,0.37079022532529354,37.083677139532426,0.030607242263872677,37.08325399344123,0.030686115746222535,NO
+exception,TKY,HMT-GRN,42,A@5,,,,,,1,12674,0.3838567145336910,0.3837778128451949,38.614486350007894,0.3760060772429823,38.61185629372469,0.3784266241711866,NO

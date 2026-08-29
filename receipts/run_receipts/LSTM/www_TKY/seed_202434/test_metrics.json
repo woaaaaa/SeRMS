@@ -1,0 +1,24 @@
+{
+  "checkpoint_sha256": "6eb8c4362ae709fd99b41dd75a0fca33411001da5f6922347bb9499dd8c3c689",
+  "dataset": "www_TKY",
+  "model": "LSTM",
+  "protocol": "strict_causal_exact_fullrank_baseline_v2",
+  "seed": 202434,
+  "test_evaluation_only": true,
+  "test_file_sha256": "70d6e8f136a7e257e4a4e61faa5c6bbf212bf1588d0219c41988790bd4cf152b",
+  "test_metrics": {
+    "acc@1": 0.18865393719425597,
+    "hr@10": 0.4524222818368313,
+    "hr@20": 0.522408079532902,
+    "hr@5": 0.3717058545052864,
+    "mrr": 0.2751099955923131,
+    "mrr@20": 0.2712363763314192,
+    "ndcg@10": 0.31055155839647786,
+    "ndcg@20": 0.32830396000152134,
+    "ndcg@5": 0.28447878727275794,
+    "num_queries": 12674
+  },
+  "validation_replay_abs_diff": 0.0,
+  "validation_replay_mrr": 0.302406938096732,
+  "validation_sealed_mrr": 0.302406938096732
+}

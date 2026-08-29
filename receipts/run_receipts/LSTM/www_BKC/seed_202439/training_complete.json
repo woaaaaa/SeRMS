@@ -1,0 +1,25 @@
+{
+  "best_epoch": 15,
+  "checkpoint": "best_model.pt",
+  "checkpoint_bytes": 10696867,
+  "checkpoint_sha256": "498ccc7cf8a7945be0edf67b0a61b7fd73617502c4d554043af5af76293a933e",
+  "dataset": "www_BKC",
+  "diagnostic_only": false,
+  "model": "LSTM",
+  "protocol": "strict_causal_exact_fullrank_baseline_v2",
+  "seed": 202439,
+  "test_loaded": false,
+  "training_complete": true,
+  "validation_metrics": {
+    "acc@1": 0.6748990738541915,
+    "hr@10": 0.8648777012586084,
+    "hr@20": 0.8747328425552126,
+    "hr@5": 0.8448112087390168,
+    "mrr": 0.7482527433171111,
+    "mrr@20": 0.7478384895115172,
+    "ndcg@10": 0.7763295791165973,
+    "ndcg@20": 0.7788386281178418,
+    "ndcg@5": 0.769770010147533,
+    "num_queries": 8422
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "best_epoch": 17,
+  "checkpoint": "best_model.pt",
+  "checkpoint_bytes": 28360355,
+  "checkpoint_sha256": "a8a4a94c7956a341ead7ee91ad81bf21d6f5cb798f3448e34faf124c7824031c",
+  "dataset": "www_TKY",
+  "diagnostic_only": false,
+  "model": "LSTM",
+  "protocol": "strict_causal_exact_fullrank_baseline_v2",
+  "seed": 202433,
+  "test_loaded": false,
+  "training_complete": true,
+  "validation_metrics": {
+    "acc@1": 0.21403567261210202,
+    "hr@10": 0.48966494415735956,
+    "hr@20": 0.5594265710951826,
+    "hr@5": 0.41140190031671947,
+    "mrr": 0.30561857653297975,
+    "mrr@20": 0.30180727047012673,
+    "ndcg@10": 0.3429401628492242,
+    "ndcg@20": 0.3605634892704585,
+    "ndcg@5": 0.31757300789795584,
+    "num_queries": 11998
+  }
+}

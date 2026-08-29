@@ -1,0 +1,20 @@
+method,status_in_main_table,evidence_role,implementation_adaptation_note
+LSTM,common-interface,final comparison,Audited recurrent baseline under the common chronological split and exact complete-catalog evaluator
+DeepMove,common-interface,final comparison,Audited short/long-history baseline under the common variable-length session interface and exact evaluator
+LightMove,adapted (A),final comparison,Released-method reimplementation with disclosed batched ODE simplification
+PLSPL,adapted (A),final comparison,Personalized long/short-term preference retained with task/category interface standardized to common next-POI ranking
+HMT-GRN,adapted (A),final comparison,Common-interface hierarchical variant with simplified task-aligned implementation
+LSTPM,source-pinned released implementation,final comparison,NLPWM-WHU/LSTPM@bce2384f33ec3efe08c106033632987d14738abe under the common chronological full-catalog evaluator
+STAN,adapted (A),final comparison,Common batched implementation with causal masking and no native unseen target-time input
+CACSR,adapted (A),final comparison,Repository-inspired representation path standardized to common preprocessing/session/candidate interface
+SimCSE,adapted (A),final comparison,Contrastive representation-learning objective transferred to trajectory next-POI prediction
+VaSCL,adapted (A),final comparison,Virtual-augmentation contrastive objective transferred to the common trajectory ranking interface
+ReMVC,adapted (A),final comparison,Multi-view representation objective connected to common complete-catalog next-POI ranking
+SML,adapted (A),final comparison,Self-supervised representation objective connected to the common next-POI classifier
+NSTPP,adapted (A),final comparison,Continuous point-process formulation adapted to discrete complete-catalog POI ranking
+DSTPP,adapted (A),final comparison,Diffusion spatio-temporal point-process formulation adapted to discrete complete-catalog POI ranking
+MobilityLLM,adapted (A),final comparison,Three-seed causal task-aligned row using observed X_tau only with uses_native_Y_tau=false zero skipped held-out queries and exact complete-catalog MRR
+Flashback,source-pinned released implementation,final comparison,eXascaleInfolab/Flashback_code@519a4461e88b4a28277f99c6786a01033623070c with released flashback weighting retained
+MTNet,source-pinned official implementation,final comparison,Skyyyy0920/MTNet@df89523576de453cc9408dc4f7593d624c60c3cd with released Mobility Tree and multi-task architecture retained
+ASTHL,source-pinned adapted (A),final comparison,icmpnorequest/ICASSP2024_ASTHL@dda938223d62e39d961ca9e74c73a59da80cbcb0; released scorer is user-level and does not consume current-session prefix
+DCHL,source-pinned adapted (A),final comparison,icmpnorequest/SIGIR2024_DCHL@307cadf4fca7d49d71c14ebcb535da7953a51439; released scorer is user-level and does not consume current-session prefix

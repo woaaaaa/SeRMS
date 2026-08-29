@@ -1,0 +1,31 @@
+{
+  "causal_audit": {
+    "full_vs_truncated_max_abs_diff": 0.0,
+    "future_mutation_max_abs_diff": 0.0,
+    "future_mutation_tolerance": 1e-06,
+    "padding_mutation_max_abs_diff": 2.384185791015625e-07,
+    "passed": true,
+    "sequence_length": 35,
+    "shape_change_tolerance": 0.0001,
+    "target_length": 2,
+    "tested_absolute_position": 33
+  },
+  "dataset": "www_WEE",
+  "diagnostic_only": false,
+  "implementation_note": "repository adapted implementation",
+  "initial_parameter_sha256": "8bbe2b8b0bbeb0036522c77916a71afb03f2ee21277b34398278d2588ac6e643",
+  "max_eval_batches": null,
+  "max_train_batches": null,
+  "model": "LSTM",
+  "parameters": 6023951,
+  "protocol": "strict_causal_exact_fullrank_baseline_v2",
+  "query_counts": {
+    "test": null,
+    "train": 58779,
+    "val": 21121
+  },
+  "seed": 202446,
+  "selection_metric": "exact_full_candidate_mrr",
+  "test_loaded": false,
+  "valid_catalog_id_zero_unfrozen": true
+}
