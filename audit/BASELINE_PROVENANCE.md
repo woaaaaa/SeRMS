@@ -24,7 +24,7 @@ This file maps every baseline row in the reported Overall Performance table to i
 | PLSPL | A | Common-interface PLSPL adaptation | Personalized long/short-term preference is retained while the category/task interface is standardized to the common full-catalog next-POI protocol. |
 | HMT-GRN | A | Common-interface hierarchical variant | Retains hierarchical region/POI prediction ideas while using a simplified task-aligned implementation under the common query/evaluation protocol. |
 | LSTPM | none | Source-pinned released implementation, `NLPWM-WHU/LSTPM@bce2384f33ec3efe08c106033632987d14738abe` | Released current-session and long-term-history mechanism retained. Evaluation uses the common chronological split and complete-catalog evaluator. |
-| STAN | A | Common-interface STAN adaptation | Common batched implementation with causal masking. Native target-time semantics are not supplied in the strict current-prefix comparison. |
+| STAN | A | Common-interface STAN adaptation | Common batched task adaptation under the shared processed splits, candidate catalog, validation selection, and complete-catalog evaluator. Native target-time semantics are not supplied as an additional input. |
 | CACSR | A | Common-interface CACSR adaptation | Released/repository-inspired representation-learning path standardized to the common preprocessing, session, and candidate interface. |
 | SimCSE | A | Trajectory task transfer of SimCSE-style contrastive representation learning | Contrastive representation-learning objective is attached to the trajectory next-POI prediction interface. |
 | VaSCL | A | Trajectory task transfer of VaSCL-style contrastive representation learning | Virtual-augmentation contrastive objective is attached to the common trajectory ranking interface. |
@@ -40,10 +40,10 @@ This file maps every baseline row in the reported Overall Performance table to i
 
 ## Public runner mapping
 
-- `../baselines/strict_baseline_runtime_v2.py` is self-contained for the vendored LSTM, DeepMove, and causal STAN implementations under the common complete-catalog protocol.
-- `../baselines/run_adapted_baseline.py` provides the common training/evaluation wrapper for the A-marked adapted family when supplied with the corresponding adapted implementation bundle.
-- `../baselines/source_pins.csv` records immutable upstream commits for the source-pinned LSTPM, Flashback, MTNet, ASTHL, and DCHL comparisons.
-- LSTM/DeepMove per-run receipts are under `../receipts/run_receipts/`; retained SeRMS run-level evidence is under `../receipts/serms/`.
+- `../baselines/strict_baseline_runtime_v2.py` is self-contained for the vendored LSTM and DeepMove implementations under the common complete-catalog protocol.
+- `../baselines/run_adapted_baseline.py` and `../baselines/adapted_bundle/model/` provide the self-contained common-interface implementations for the 11 A-marked adapted baselines. Their 132 final method-dataset-seed receipts are mirrored under `../receipts/adapted_baselines/`. `adapted_bundle_equivalence_20260830.csv` records the sealed experiment-source hash, public source hash, exact initialization-state match, and zero forward-output difference for each of the 11 public copies.
+- `../baselines/source_pins.csv` records immutable upstream commits for LSTPM, Flashback, MTNet, ASTHL, and DCHL. Source-pinned run records are organized under `../receipts/source_pinned/`, and the ASTHL/DCHL source-verifying runner checks the pinned released source identities before execution.
+- LSTM/DeepMove per-run receipts are under `../receipts/run_receipts/`; retained SeRMS source-sealed run-level evidence is under `../receipts/serms/`.
 
 ## Final MobilityLLM evidence
 

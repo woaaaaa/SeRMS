@@ -47,7 +47,7 @@ pip install -r requirements.txt
 
 ## Data
 
-The experiments use Gowalla (GOW), WeePlace (WEE), Brightkite (BKC), and Foursquare Tokyo (TKY). Dataset files are not redistributed through this repository. See [`DATA.md`](DATA.md) for the expected directory layout and published split identities. Prepared split files can be checked against the release manifest with `python scripts/verify_data.py --data-root data/new_datasets`.
+The experiments use the processed Gowalla (GOW), WeePlace (WEE), Brightkite (BKC), and Foursquare Tokyo (TKY) package released with MobilityLLM. The large upstream archives are not duplicated here. [`DATA.md`](DATA.md) records the upstream source, expected directory layout, and SHA-256 identities of the exact train/validation/test/category archives used by SeRMS. After downloading the upstream processed package, verify it with `python scripts/verify_data.py --data-root data/new_datasets`.
 
 ## Training
 
@@ -86,6 +86,7 @@ Key machine-readable records are under `audit/`:
 - `dataset_split_manifest.csv`: dataset sizes, split proportions, and split-file SHA-256 hashes;
 - `mobilityllm_final_three_seed_20260829.csv`: final task-aligned MobilityLLM results;
 - `a_at_k_tie_audit_summary_20260828.csv`: Accuracy@K cutoff-tie audit;
+- `adapted_bundle_equivalence_20260830.csv`: sealed-source/public-copy equivalence check for the 11 adapted implementations;
 - `din_lambda_fixed_dropout_20260828.csv`: DIN regularization sensitivity;
 - `mainpath_sensitivity.csv`: main-path sensitivity records;
 - `final_figure_provenance_20260829.csv`: figure-source identities and hashes;
@@ -97,7 +98,7 @@ Rows marked `A` in the baseline provenance use a documented task or scoring-inte
 
 ## Baseline implementation notes
 
-`baselines/README.md` describes the runnable common-interface utilities and source-pinned comparison identities. The provenance file records the implementation boundary for every baseline. In particular:
+`baselines/README.md` describes the runnable common-interface utilities, the vendored adapted implementations, and source-pinned comparison identities. Final compact per-seed receipts for the 11 common-interface adapted baselines are under `receipts/adapted_baselines/`; source-pinned method identities and available run records are organized under `baselines/source_pins.csv` and `receipts/source_pinned/`. The provenance file records the implementation boundary for every baseline. In particular:
 
 - MobilityLLM uses the causal task-aligned interface with observed `X_tau` only, zero skipped held-out queries, and exact full-catalog MRR;
 - ASTHL and DCHL use their source-pinned released user-level scorers under the common evaluation protocol;
@@ -105,4 +106,4 @@ Rows marked `A` in the baseline provenance use a documented task or scoring-inte
 
 ## Scope
 
-The repository is intended to make the reported SeRMS implementation, evaluation boundary, retained run evidence, and comparison protocol inspectable and runnable with the prepared split files. Large third-party datasets and model checkpoints are not redistributed when their original terms or file sizes make repository hosting inappropriate. Split identities, checkpoint hashes, source pins, and machine-readable evidence are supplied for verification instead.
+The repository is intended to make the reported SeRMS implementation, evaluation boundary, retained run evidence, and comparison protocol inspectable and runnable with the upstream processed split files. Large third-party datasets and checkpoint binaries are not duplicated when their original release or file size makes repository hosting inappropriate. Exact dataset identities, checkpoint hashes, source pins, per-seed metrics, and machine-readable evidence are supplied instead.

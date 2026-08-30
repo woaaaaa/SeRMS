@@ -9,11 +9,11 @@ from types import SimpleNamespace
 
 import torch
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from SeRMS_fixed import train_causal_core as core
+core = None
 
 THIS_DIR = Path(__file__).resolve().parent
 if str(THIS_DIR) not in sys.path:
@@ -42,6 +42,10 @@ def main():
     p.add_argument("--device", default="cuda:0")
     p.add_argument("--allow_retest", action="store_true")
     args = p.parse_args()
+
+    global core
+    from SeRMS_fixed import train_causal_core as _core
+    core = _core
 
     run_dir = Path(args.run_dir).resolve()
     manifest = read_json(run_dir / "run_manifest.json")

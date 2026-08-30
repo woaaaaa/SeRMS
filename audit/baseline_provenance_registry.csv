@@ -5,7 +5,7 @@ LightMove,adapted (A),final comparison,Released-method reimplementation with dis
 PLSPL,adapted (A),final comparison,Personalized long/short-term preference retained with task/category interface standardized to common next-POI ranking
 HMT-GRN,adapted (A),final comparison,Common-interface hierarchical variant with simplified task-aligned implementation
 LSTPM,source-pinned released implementation,final comparison,NLPWM-WHU/LSTPM@bce2384f33ec3efe08c106033632987d14738abe under the common chronological full-catalog evaluator
-STAN,adapted (A),final comparison,Common batched implementation with causal masking and no native unseen target-time input
+STAN,adapted (A),final comparison,Common batched task adaptation under the shared processed splits candidate catalog validation selection and complete-catalog evaluator; no native target-time input is supplied
 CACSR,adapted (A),final comparison,Repository-inspired representation path standardized to common preprocessing/session/candidate interface
 SimCSE,adapted (A),final comparison,Contrastive representation-learning objective transferred to trajectory next-POI prediction
 VaSCL,adapted (A),final comparison,Virtual-augmentation contrastive objective transferred to the common trajectory ranking interface

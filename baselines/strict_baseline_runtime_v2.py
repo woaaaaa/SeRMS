@@ -22,9 +22,8 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from SeRMS_fixed import train_causal_core as core
-
-ROOT = core.ROOT
+core = None
+ROOT = REPO_ROOT
 BASELINE_ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(BASELINE_ROOT))
 
@@ -348,6 +347,10 @@ def main():
     parser.add_argument("--audit_only", action="store_true")
     parser.add_argument("--output_dir", default="SeRMS_fixed/causal_runs/strict_baselines_v1")
     args = parser.parse_args()
+
+    global core
+    from SeRMS_fixed import train_causal_core as _core
+    core = _core
 
     set_seed(args.seed)
     loader_args = SimpleNamespace(

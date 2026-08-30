@@ -1,8 +1,16 @@
 # Data preparation and placement
 
-SeRMS experiments use four public check-in datasets: Gowalla (GOW), WeePlace (WEE), Brightkite (BKC), and Foursquare Tokyo (TKY).
+SeRMS experiments use the processed Gowalla (GOW), WeePlace (WEE), Brightkite (BKC), and Foursquare Tokyo (TKY) dataset package released with MobilityLLM. The upstream code/data release is `LetianGong/Mobility-LLM` (source checkout used for data acquisition: commit `c3628fbc8dba541387e3df61ee9932ae7c02df01`). Its README provides download links for the processed dataset package and instructs users to place the archives under `MobilityLLM/data/new_datasets/`.
 
-The prepared dataset files used in the experiments are not stored in this GitHub repository because the complete split package is large and redistribution should follow the terms of the original dataset sources.
+The large processed archives are not duplicated in this GitHub repository. Instead, this release identifies every archive used by the reported experiments with SHA-256 so that a downloaded upstream package can be checked against the exact experimental inputs.
+
+## Upstream processed dataset
+
+- Upstream project: `https://github.com/LetianGong/Mobility-LLM`
+- Processed-data instructions: see the `Datasets` section of the upstream README. It provides OneDrive and Baidu NetDisk download routes for the processed GOW/WEE/BKC/TKY package.
+- Local source checkout used when the experimental data package was acquired: `c3628fbc8dba541387e3df61ee9932ae7c02df01`.
+
+The SHA-256 manifest in this repository, rather than a mutable download URL, defines the exact processed archives used for the reported SeRMS results.
 
 ## Expected layout
 
@@ -39,7 +47,7 @@ The final evaluation uses chronological partitioning with complete session bound
 | BKC | 3,554 | 24 h | 61.12% | 18.83% | 20.05% |
 | TKY | 11,177 | 24 h | 59.38% | 19.75% | 20.87% |
 
-Exact SHA-256 identities for the train/validation/test split files are provided in:
+Exact SHA-256 identities for the train/validation/test/category archives are provided in:
 
 `audit/dataset_split_manifest.csv`
 
@@ -49,11 +57,11 @@ Verify a prepared split package with:
 python scripts/verify_data.py --data-root data/new_datasets
 ```
 
-The verifier requires exactly one train/validation/test archive for each dataset token and compares every file byte-for-byte through SHA-256. This release therefore fixes the exact prepared evaluation inputs independently of filesystem names or host machines.
+The verifier requires exactly one train/validation/test/category archive for each dataset token and compares every file byte-for-byte through SHA-256. This release therefore fixes the exact prepared evaluation inputs independently of filesystem names or host machines.
 
-## Preparation boundary
+## Upstream processed-data boundary
 
-The released training/evaluation code consumes the prepared NPZ split family identified above. The complete raw-data-to-NPZ transformation is not reconstructed in this repository; users starting from raw check-in dumps should prepare the same split family and use the SHA-256 verifier before running the benchmark. The published hashes are the authoritative identity of the data used for the reported results.
+The released training/evaluation code consumes the processed NPZ split family distributed with MobilityLLM rather than reconstructing that upstream processed artifact from raw check-in dumps. Download the processed dataset package through the links provided by the upstream MobilityLLM README, place the files under `data/new_datasets/`, and run the SHA-256 verifier above. The published hashes are the authoritative identity of the exact archives used for the reported SeRMS experiments.
 
 ## Evaluation boundary
 

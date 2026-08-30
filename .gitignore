@@ -15,3 +15,5 @@ SeRMS_fixed/causal_runs/
 *.npz
 
 # Keep repository-owned configuration/evidence files even when local tooling creates caches.
+# Temporary local release-audit indexes are not part of the public artifact.
+audit/public_run_evidence_coverage_*.csv
