@@ -1,8 +1,8 @@
 """Support-adaptive candidate-side geographic backoff.
 
-This module extends the audited prefix-only sequence model without changing
-the historical input path.  All spatial variants instantiate the same
-candidate-side parameters and differ only in immutable lookup/weight buffers.
+This module extends the prefix-only sequence model with candidate-side
+geographic backoff. All spatial variants instantiate the same candidate-side
+parameters and differ only in immutable lookup/weight buffers.
 """
 
 from __future__ import annotations
@@ -254,7 +254,7 @@ class SupportBackoffNextPOIModel(CausalNextPOIModel):
         spatial_dim: int = 64,
         **kwargs,
     ):
-        # The historical input path intentionally has no spatial branch.
+        # This candidate-side control disables the input-side spatial branch.
         super().__init__(
             spatial_lookup=None,
             spatial_vocab_sizes=None,

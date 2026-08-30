@@ -49,9 +49,9 @@ class CatalogCalibrationDecomposition(nn.Module):
         self.catalog_heads = nn.ModuleList([
             nn.Linear(classifier_dim, int(size)) for size in vocabulary_sizes
         ])
-        # LayerNorm over each catalog vocabulary matches the recovered historical
-        # candidate-calibration parameterization and prevents a large vocabulary
-        # from dominating solely by logit scale.
+        # LayerNorm over each catalog vocabulary keeps candidate-calibration
+        # scales comparable and prevents a large vocabulary from dominating
+        # solely by logit scale.
         self.catalog_norms = nn.ModuleList([
             nn.LayerNorm(int(size)) for size in vocabulary_sizes
         ])

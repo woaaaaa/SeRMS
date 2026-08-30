@@ -9,7 +9,7 @@ SeRMS combines four components for next-POI ranking:
 - **TPM**: personalized training-history log-lift prior;
 - **DIN**: shared-head latent intent routing and residual adaptation.
 
-This repository provides the result-producing SeRMS source, portable training/evaluation entry points, the common full-catalog evaluation protocol, baseline provenance, dataset/split identities, and lightweight result/audit records used to reproduce the reported experiments.
+This repository provides the result-producing SeRMS source, portable training/evaluation entry points, the common full-catalog evaluation protocol, baseline implementation/provenance records, dataset/split identities, run-level receipts, and machine-readable source data for the reported experiments.
 
 ## Repository structure
 
@@ -18,12 +18,15 @@ SeRMS/
 ├── exact_source/          # Audited SeRMS trainer/evaluator and core model code
 ├── SeRMS_fixed/           # Supporting model, preprocessing, and experiment modules
 ├── portable/              # Repository-root-aware train/evaluate launchers
-├── baselines/             # Common-interface baseline evaluation utilities
+├── baselines/             # Baseline runners, source pins, and protocol notes
 ├── audit/                 # Result tables, provenance, split hashes, and diagnostics
+├── evidence/              # Figure/mechanism source data
 ├── receipts/              # Lightweight per-run evaluation receipts
+├── scripts/               # Data/release verification utilities
 ├── config/                # Dataset configuration files
 ├── params/pythia-70M/     # Transformer architecture configuration
-├── DATA.md                # Dataset placement and redistribution notes
+├── DATA.md                # Dataset placement and split verification notes
+├── SOURCE_IDENTITY.md     # Sealed-run and portable-release source hashes
 ├── requirements.txt
 └── README.md
 ```
@@ -44,7 +47,7 @@ pip install -r requirements.txt
 
 ## Data
 
-The experiments use Gowalla (GOW), WeePlace (WEE), Brightkite (BKC), and Foursquare Tokyo (TKY). Dataset files are not redistributed through this repository. See [`DATA.md`](DATA.md) for the expected directory layout and the published split hashes used to verify prepared data.
+The experiments use Gowalla (GOW), WeePlace (WEE), Brightkite (BKC), and Foursquare Tokyo (TKY). Dataset files are not redistributed through this repository. See [`DATA.md`](DATA.md) for the expected directory layout and published split identities. Prepared split files can be checked against the release manifest with `python scripts/verify_data.py --data-root data/new_datasets`.
 
 ## Training
 
@@ -72,7 +75,7 @@ The portable evaluate-only entry point is `portable/evaluate.py`. The common eva
 - Accuracy@K over the complete candidate POI catalog;
 - exact MRR as reciprocal rank over the complete candidate catalog, without top-K truncation.
 
-The reported main-table values are three-seed mean ± sample standard deviation.
+The reported main-table values are three-seed mean ± sample standard deviation. The retained SeRMS run-level evidence mirrored in this release is indexed under `receipts/serms/`; it records checkpoint hashes, split hashes, validation/test metrics, and causal-invariance status without requiring large checkpoint binaries in GitHub.
 
 ## Reproducibility records
 
@@ -88,11 +91,13 @@ Key machine-readable records are under `audit/`:
 - `final_figure_provenance_20260829.csv`: figure-source identities and hashes;
 - `serms_gow_runtime_benchmark_20260829.json`: GOW runtime/footprint measurement.
 
+Additional manuscript source data are under `evidence/`, including the component ablation, sensitivity, MLGE correspondence, TPM, and cross-module mechanism records.
+
 Rows marked `A` in the baseline provenance use a documented task or scoring-interface adaptation under the common chronological full-catalog next-POI protocol. The marker denotes the comparison interface, not an approximate metric.
 
 ## Baseline implementation notes
 
-The provenance file records the implementation boundary for every baseline. In particular:
+`baselines/README.md` describes the runnable common-interface utilities and source-pinned comparison identities. The provenance file records the implementation boundary for every baseline. In particular:
 
 - MobilityLLM uses the causal task-aligned interface with observed `X_tau` only, zero skipped held-out queries, and exact full-catalog MRR;
 - ASTHL and DCHL use their source-pinned released user-level scorers under the common evaluation protocol;
@@ -100,4 +105,4 @@ The provenance file records the implementation boundary for every baseline. In p
 
 ## Scope
 
-The repository is intended to make the reported SeRMS experiments and comparison protocol inspectable and reproducible. Large third-party datasets and model checkpoints are not redistributed when their original terms or file sizes make repository hosting inappropriate. Hashes and expected identities are supplied for verification instead.
+The repository is intended to make the reported SeRMS implementation, evaluation boundary, retained run evidence, and comparison protocol inspectable and runnable with the prepared split files. Large third-party datasets and model checkpoints are not redistributed when their original terms or file sizes make repository hosting inappropriate. Split identities, checkpoint hashes, source pins, and machine-readable evidence are supplied for verification instead.

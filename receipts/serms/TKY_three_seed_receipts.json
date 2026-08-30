@@ -1,0 +1,49 @@
+{
+  "dataset": "www_TKY",
+  "protocol": "serms_four_module_official_v1",
+  "split_sha256": {
+    "train": "6f035ba1f9253a398b369ae2b09bd04adc0d94d569a55d9e92131898992b3978",
+    "val": "80a5390bf58829c8bbbecd376174afee809ee2200d88ff358ae362e8bef07235",
+    "test": "70d6e8f136a7e257e4a4e61faa5c6bbf212bf1588d0219c41988790bd4cf152b"
+  },
+  "source_sha256": {
+    "causal_core": "207ac31490bec596009ea520829269fdb97559c51937770bc7d3427e90c61245",
+    "shared_head_din": "56b786a9431e6d376f156eae89e3ac17db70a215b668d916a33130f7ddca242d",
+    "trainer": "60bb8b717c027556ba40b7c1db30119e032819504b8358e9f33ef0d7ea90d26b"
+  },
+  "causal_audit_definition": {
+    "future_mutation_tolerance": 1e-6,
+    "full_vs_truncated": "same prefix logits with later sequence suffix removed",
+    "future_mutation": "later positions changed while tested prefix held fixed",
+    "padding_mutation": "padding region changed while valid prefix held fixed"
+  },
+  "runs": [
+    {
+      "seed": 202761,
+      "best_epoch": 4,
+      "validation_mrr": 0.32734215161870295,
+      "checkpoint_sha256": "e04b28815221dea042ce44cab72506f6e48ec5317bed1287fecd24b5f97c994c",
+      "validation_replay_abs_diff": 0.0,
+      "test": {"acc@1": 0.20467097995897113, "acc@5": 0.41052548524538424, "acc@20": 0.5782704749881648, "mrr": 0.3022441038448445, "num_queries": 12674},
+      "causal_audit": {"passed": true, "full_vs_truncated_max_abs_diff": 0.0, "future_mutation_max_abs_diff": 0.0, "padding_mutation_max_abs_diff": 0.0}
+    },
+    {
+      "seed": 202762,
+      "best_epoch": 4,
+      "validation_mrr": 0.32721165908393096,
+      "checkpoint_sha256": "1daa71acb813ac52395936dbf4ce7f723854170eabce84c6223e90eeb86b53c0",
+      "validation_replay_abs_diff": 0.0,
+      "test": {"acc@1": 0.205775603597917, "acc@5": 0.411551207195834, "acc@20": 0.5734574719899006, "mrr": 0.30331209019370914, "num_queries": 12674},
+      "causal_audit": {"passed": true, "full_vs_truncated_max_abs_diff": 0.0, "future_mutation_max_abs_diff": 0.0, "padding_mutation_max_abs_diff": 0.0}
+    },
+    {
+      "seed": 202763,
+      "best_epoch": 4,
+      "validation_mrr": 0.3255223406310561,
+      "checkpoint_sha256": "f02d8e35f22749e0a010b50d758d55fa1440d79feca73eefd73da7f611cd3d1a",
+      "validation_replay_abs_diff": 0.0,
+      "test": {"acc@1": 0.20617011204039767, "acc@5": 0.4117090105728263, "acc@20": 0.5747988006943349, "mrr": 0.30319896715781236, "num_queries": 12674},
+      "causal_audit": {"passed": true, "full_vs_truncated_max_abs_diff": 0.0, "future_mutation_max_abs_diff": 0.0, "padding_mutation_max_abs_diff": 0.0}
+    }
+  ]
+}

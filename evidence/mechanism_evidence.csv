@@ -1,0 +1,13 @@
+question,dataset,comparison,effect_mrr,evidence_scope,interpretation
+Does aligned geography matter?,GOW,true geography - geography off,+0.011399,3-seed matched validation,Large-catalog gain is strongly associated with correctly aligned geographic structure
+Does aligned geography matter?,GOW,true geography - shuffled coordinates,+0.011775,3-seed matched validation,The gain disappears when geographic correspondence is destroyed
+Does MLGE contribute in the integrated model?,TKY,Full - w/o MLGE,+0.013873,3-seed independently trained ablation,MLGE is a major integrated contributor
+Does MLGE contribute in the integrated model?,WEE,Full - w/o MLGE,+0.008866,3-seed independently trained ablation,MLGE remains a stable contributor on a second category-informative dataset
+Does persistent history contribute?,TKY,Full - w/o TPM,+0.011776,3-seed independently trained ablation,Personalized persistent history is another major integrated contributor
+Does persistent history contribute?,WEE,Full - w/o TPM,+0.008616,3-seed independently trained ablation,TPM contribution replicates on WEE
+Does semantic correspondence matter?,TKY,true category - shuffled category,+0.002887,3-seed paired control,Category correspondence adds a smaller but consistent signal
+Does semantic correspondence matter?,WEE,true category - shuffled category,+0.002413,3-seed paired control,Category correspondence adds a smaller but consistent signal
+Does semantic correspondence matter?,GOW,true category - shuffled category,+0.002052,3-seed paired control,Category correspondence adds a smaller but consistent signal on the largest catalog
+Does pretrained LM initialization drive the result?,TKY,random-init Transformer - pretrained Pythia,+0.003271,3-seed matched backbone control,The measured gain does not depend on pretrained language-model weights
+Does DIN provide query-conditioned adjustment?,TKY,Full - w/o DIN,+0.000136,3-seed independently trained ablation,DIN contributes a small query-conditioned residual adjustment
+Does the DIN mean direction replicate?,BKC,Full - w/o DIN,+0.000101,3-seed exact-provenance rerun (sample std 0.000861),The mean direction is positive and is reported together with routing utilization

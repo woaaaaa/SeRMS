@@ -1,11 +1,8 @@
-"""Shared-head Dynamic Intent Mixture Network for strict causal next-POI ranking.
+"""Shared-head Dynamic Intent Mixture Network for causal next-POI ranking.
 
-This is a continuity-preserving refinement of the submitted DIN:
-- keep K intent prototypes, intent-specific experts, dynamic routing,
-  orthogonality, and expert-diversity regularization;
-- replace K full-catalog classifiers with hidden-space intent residuals followed
-  by the existing shared POI classifier;
-- optionally regularize mean router utilization to mitigate expert collapse.
+The module uses K intent prototypes, intent-specific hidden-space experts,
+dynamic routing, residual adaptation, orthogonality regularization, and
+expert-diversity regularization before the shared POI classifier.
 """
 from __future__ import annotations
 
@@ -40,7 +37,7 @@ class SharedHeadDINCore(nn.Module):
             nn.ReLU(),
             nn.Linear(64, 1),
         )
-        # Start at the submitted intended fusion ratio 0.3 while allowing
+        # Initialize the residual fusion ratio at 0.3 while allowing
         # prefix-local context adaptation.
         nn.init.zeros_(self.alpha_gate[-1].weight)
         nn.init.constant_(self.alpha_gate[-1].bias, float(torch.logit(torch.tensor(0.3))))

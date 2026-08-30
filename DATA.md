@@ -43,7 +43,17 @@ Exact SHA-256 identities for the train/validation/test split files are provided 
 
 `audit/dataset_split_manifest.csv`
 
-Use those hashes to verify that a locally prepared dataset matches the split identity used by the reported results.
+Verify a prepared split package with:
+
+```bash
+python scripts/verify_data.py --data-root data/new_datasets
+```
+
+The verifier requires exactly one train/validation/test archive for each dataset token and compares every file byte-for-byte through SHA-256. This release therefore fixes the exact prepared evaluation inputs independently of filesystem names or host machines.
+
+## Preparation boundary
+
+The released training/evaluation code consumes the prepared NPZ split family identified above. The complete raw-data-to-NPZ transformation is not reconstructed in this repository; users starting from raw check-in dumps should prepare the same split family and use the SHA-256 verifier before running the benchmark. The published hashes are the authoritative identity of the data used for the reported results.
 
 ## Evaluation boundary
 

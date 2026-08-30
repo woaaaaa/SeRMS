@@ -1,0 +1,6 @@
+method,repository,commit,role
+LSTPM,https://github.com/NLPWM-WHU/LSTPM,bce2384f33ec3efe08c106033632987d14738abe,source-pinned released implementation
+Flashback,https://github.com/eXascaleInfolab/Flashback_code,519a4461e88b4a28277f99c6786a01033623070c,source-pinned released implementation
+MTNet,https://github.com/Skyyyy0920/MTNet,df89523576de453cc9408dc4f7593d624c60c3cd,source-pinned official implementation
+ASTHL,https://github.com/icmpnorequest/ICASSP2024_ASTHL,dda938223d62e39d961ca9e74c73a59da80cbcb0,source-pinned user-level scorer under common evaluator
+DCHL,https://github.com/icmpnorequest/SIGIR2024_DCHL,307cadf4fca7d49d71c14ebcb535da7953a51439,source-pinned user-level scorer under common evaluator

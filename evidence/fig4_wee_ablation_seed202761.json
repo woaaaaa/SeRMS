@@ -1,0 +1,28 @@
+{
+  "dataset": "www_WEE",
+  "seed": 202761,
+  "split": "held-out test",
+  "protocol": "serms_four_module_official_wee_1seed_v1",
+  "trainer_sha256": "60bb8b717c027556ba40b7c1db30119e032819504b8358e9f33ef0d7ea90d26b",
+  "test_file_sha256": "a3ca596ae6d6fda95e61a6c7fa81b33cc28eb6d34fa2d77d1a7484bb8a5d14c4",
+  "values": {
+    "Full Model": {"Acc@1": 0.24060815702678787, "Acc@5": 0.4338347679189124, "Acc@10": 0.5201110127906041, "MRR": 0.3337857843480985},
+    "w/o DIN": {"Acc@1": 0.240246158796557, "Acc@5": 0.432024776767758, "Acc@10": 0.5196685705092109, "MRR": 0.33326452254988576},
+    "w/o MLGE": {"Acc@1": 0.23775239321052208, "Acc@5": 0.4182286219934036, "Acc@10": 0.49823023087442686, "MRR": 0.3248745636701374},
+    "w/o SDSM": {"Acc@1": 0.23791328131284692, "Acc@5": 0.4319041106910144, "Acc@10": 0.5200707907650229, "MRR": 0.33147641108317416},
+    "w/o TPM": {"Acc@1": 0.23159842329659722, "Acc@5": 0.4236183734212855, "Acc@10": 0.5064757461185745, "MRR": 0.32353591883733646}
+  },
+  "full_minus_ablation_mrr": {
+    "w/o DIN": 0.0005212617982127687,
+    "w/o MLGE": 0.00891122067796113,
+    "w/o SDSM": 0.0023093732649243637,
+    "w/o TPM": 0.010249865510762068
+  },
+  "checkpoint_sha256": {
+    "Full Model": "e9ca3bfcac0539e4435eb0dd3627f9292bce0079f7b3c40b69599c66bea7f8b7",
+    "w/o DIN": "7092f61d698884d39084eb333248508e2a10f130fb5bf3b64dcd59d17dcfd1c7",
+    "w/o MLGE": "cc02215c1513a9c6cbb88419905f37ea51e242aa3bdd2b32b72c95e0daed7b5a",
+    "w/o SDSM": "69c1ba81f672d5e1fdc68937271592efcae14da3efbaafa820d2fa3cc8b64941",
+    "w/o TPM": "4f75bc3da9f5d97f58a9965bb885df3b815271269f2a64916b8349e82d232acb"
+  }
+}

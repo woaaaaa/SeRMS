@@ -38,13 +38,20 @@ This file maps every baseline row in the reported Overall Performance table to i
 | ASTHL | A | Source-pinned `icmpnorequest/ICASSP2024_ASTHL@dda938223d62e39d961ca9e74c73a59da80cbcb0` | Architecture/objective are source-pinned, but the released scorer is user-level. It consumes user identity and train-side graph assets and does **not** consume the current-session prefix. The `A` marker is therefore retained. |
 | DCHL | A | Source-pinned `icmpnorequest/SIGIR2024_DCHL@307cadf4fca7d49d71c14ebcb535da7953a51439` | Same user-level scoring limitation as ASTHL. Different queries for the same user reuse user-level candidate scores rather than a current-prefix-conditioned scorer. The `A` marker is retained. |
 
+## Public runner mapping
+
+- `../baselines/strict_baseline_runtime_v2.py` is self-contained for the vendored LSTM, DeepMove, and causal STAN implementations under the common complete-catalog protocol.
+- `../baselines/run_adapted_baseline.py` provides the common training/evaluation wrapper for the A-marked adapted family when supplied with the corresponding adapted implementation bundle.
+- `../baselines/source_pins.csv` records immutable upstream commits for the source-pinned LSTPM, Flashback, MTNet, ASTHL, and DCHL comparisons.
+- LSTM/DeepMove per-run receipts are under `../receipts/run_receipts/`; retained SeRMS run-level evidence is under `../receipts/serms/`.
+
 ## Final MobilityLLM evidence
 
 The final MobilityLLM row uses three seeds on all four datasets. A compact per-seed receipt table is provided in `mobilityllm_final_three_seed_20260829.csv`. The native MobilityLLM evaluator is kept conceptually separate from this task-aligned row because its skip/top-K behavior is not equivalent to the complete-catalog exact-MRR protocol used in the publication table.
 
 ## A@K tie handling
 
-The final adapted-baseline tie audit covers 132 method-dataset-seed runs. Only two queries change membership exactly at the A@K cutoff when switching from the legacy strict-greater convention to explicit `torch.topk` membership. Neither case changes any displayed three-seed mean±sample-SD cell at manuscript precision. The machine-readable summary is `a_at_k_tie_audit_summary_20260828.csv`.
+The adapted-baseline tie audit covers 132 method-dataset-seed runs. Only two queries change membership exactly at the A@K cutoff when comparing strict-greater rank membership with explicit `torch.topk` membership. Neither case changes any displayed three-seed mean±sample-SD cell at manuscript precision. The machine-readable summary is `a_at_k_tie_audit_summary_20260828.csv`.
 
 ## Scope note
 

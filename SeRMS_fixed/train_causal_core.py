@@ -1,8 +1,6 @@
-"""Train the strictly autoregressive SeRMS causal-core controls.
+"""Train strictly autoregressive SeRMS backbone and representation controls.
 
-The legacy training entry point mixes several experimental modules and is kept
-only for historical reproducibility.  This runner deliberately exposes a small
-set of auditable variants:
+This runner exposes a compact set of auditable variants:
 
 * ``id``: POI sequence backbone, without category input;
 * ``cat_add``: the same backbone plus naive point-wise category addition;
@@ -112,7 +110,7 @@ class IndexedSeriesDataset(Dataset):
 
 
 def collate_indexed_session_based(batch):
-    """Run the legacy collator and retain indices after its stable length sort."""
+    """Run the session collator and retain indices after its stable length sort."""
 
     ordered = sorted(batch, key=lambda entry: len(entry[1][0]), reverse=True)
     collated = preprocess.collate_session_based([sample for _, sample in ordered])
@@ -484,7 +482,7 @@ def _load_train_val_without_test_trajectories(
 ):
     """Load training/validation plus static catalog fields, but no test series.
 
-    The legacy convenience loader constructs all three datasets at once.  A
+    The standard convenience loader constructs all three datasets at once. A
     deferred-test run must not materialize test trajectories, so this branch
     calls the same split loader for train and validation only.  Catalog fields
     (venue count, user count, category, and coordinates) still come from the
@@ -526,8 +524,7 @@ def load_experiment_data(args, include_test: bool = True):
     config = load_config(CONFIG_PATHS[args.dataset])
     stem = dataset_stem(args.dataset, config)
     catalog_path, static_catalog = load_static_catalog(stem)
-    # The legacy loader prints complete example trajectories.  Capture that
-    # diagnostic output so clean experiment logs stay compact and auditable.
+    # Capture loader diagnostics so experiment logs stay compact and auditable.
     loader_stdout = io.StringIO()
     with contextlib.redirect_stdout(loader_stdout):
         if include_test:
@@ -535,12 +532,12 @@ def load_experiment_data(args, include_test: bool = True):
                 train_data,
                 val_data,
                 test_data,
-                _legacy_feature_category,
-                _legacy_feature_lat,
-                _legacy_feature_lng,
+                _unused_feature_category,
+                _unused_feature_lat,
+                _unused_feature_lng,
                 _lat_n,
                 _lng_n,
-                _legacy_category_count,
+                _unused_category_count,
                 _category_vector,
             ) = preprocess.load_dataset_for_MobilityLLM(
                 stem,
@@ -553,7 +550,7 @@ def load_experiment_data(args, include_test: bool = True):
                 args, stem, static_catalog
             )
             test_data = None
-    logging.debug("Legacy loader diagnostics:\n%s", loader_stdout.getvalue())
+    logging.debug("Loader diagnostics:\n%s", loader_stdout.getvalue())
 
     feature_category = torch.as_tensor(
         static_catalog["feature_category"], dtype=torch.long
@@ -669,7 +666,7 @@ def load_experiment_data(args, include_test: bool = True):
                     "category_cnt",
                 ],
                 "geohash_algorithm": "standard_base32_geohash",
-                "legacy_X_or_Y_geohash_used_by_spatial_lookup_or_model": False,
+                "character_level_geohash_input_used_by_spatial_lookup_or_model": False,
                 "effective_lookup": effective_summary,
                 "joint_row_shuffle": bool(shuffled),
                 "shuffle_seed": int(args.spatial_shuffle_seed) if shuffled else None,
@@ -897,7 +894,7 @@ def build_query_identity(
 
     The digest deliberately includes the label as well as the coordinates.  A
     split regenerated with different targets therefore cannot be paired with
-    predictions from the old file even if its series layout happens to match.
+    predictions from a different split file even if its series layout happens to match.
     """
 
     normalized_hash = str(test_file_sha256).lower()
@@ -1112,7 +1109,7 @@ def prepare_run_directory(run_dir: Path, overwrite: bool) -> None:
             "or explicit --overwrite to retrain."
         )
     if overwrite:
-        # Exact run artifacts only; historical logs remain available for audit.
+        # Reset only the exact run artifacts associated with this run directory.
         for name in (
             "test_metrics.json",
             "test_predictions.npz",

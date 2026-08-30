@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.so
+.DS_Store
+
+# Local datasets and generated runs
+data/
+outputs/
+SeRMS_fixed/causal_runs/
+
+# Large model and prediction artifacts
+*.pt
+*.pth
+*.ckpt
+*.npz
+
+# Keep repository-owned configuration/evidence files even when local tooling creates caches.

@@ -18,16 +18,17 @@ import torch.nn.functional as F
 from torch.optim import AdamW
 from torch.optim.lr_scheduler import ReduceLROnPlateau
 
+REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
 from SeRMS_fixed import train_causal_core as core
 
 ROOT = core.ROOT
-BASELINE_ROOT = ROOT / "modify1" / "baselines"
+BASELINE_ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(BASELINE_ROOT))
 
-MODELS = {
-    "LSTM", "DeepMove", "LSTPM", "PLSPL",
-    "STAN", "CACSR", "HMTGRN",
-}
+MODELS = {"LSTM", "DeepMove", "STAN"}
 PROTOCOL = "strict_causal_exact_fullrank_baseline_v2"
 
 
@@ -151,20 +152,8 @@ def build_baseline(name: str, loc_size: int, user_size: int):
     elif name == "DeepMove":
         from model.DeepMove import DeepMove
         model = DeepMove(loc_size, 48, user_size)
-    elif name == "LSTPM":
-        from model.LSTPM import LSTPM
-        model = LSTPM(loc_size, 48, user_size)
-    elif name == "PLSPL":
-        from model.PLSPL import PLSPL
-        model = PLSPL(loc_size, 48, user_size)
     elif name == "STAN":
         model = CausalSTAN(loc_size, 48, user_size)
-    elif name == "CACSR":
-        from model.CACSR import CACSR
-        model = CACSR(loc_size, 48, user_size)
-    elif name == "HMTGRN":
-        from model.HMTGRN import HMTGRN
-        model = HMTGRN(loc_size, 48, user_size)
     else:
         raise ValueError(name)
     # In this pipeline, location/category ID 0 is a genuine catalog item.

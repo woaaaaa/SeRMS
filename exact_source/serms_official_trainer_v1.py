@@ -43,8 +43,7 @@ ARMS = {
     'wo_sdsm': {'spatial': 'mean', 'cat_scale': 0.0, 'mem_scale': MEM_SCALE, 'din_active': True},
     'wo_tpm': {'spatial': 'mean', 'cat_scale': CAT_SCALE, 'mem_scale': 0.0, 'din_active': True},
     'wo_din': {'spatial': 'mean', 'cat_scale': CAT_SCALE, 'mem_scale': MEM_SCALE, 'din_active': False},
-    # Reviewer-1 control: retain the identical parameter graph but deactivate
-    # all four proposed SeRMS signals, isolating the causal sequence backbone.
+    # Parameter-matched backbone control with all four SeRMS signals deactivated.
     'backbone_only': {'spatial': 'off', 'cat_scale': 0.0, 'mem_scale': 0.0, 'din_active': False},
 }
 
@@ -225,7 +224,11 @@ class FourModuleSeRMS(nn.Module):
         self.cat_scale = float(cat_scale)
         self.mem_scale = float(mem_scale)
         self.din_active = bool(din_active)
-        self.din = SharedHeadDINCore(self.hidden_size, DIN_K, DIN_LAMBDA)
+        self.din = SharedHeadDINCore(
+            self.hidden_size,
+            num_intents=DIN_K,
+            dropout=0.1,
+        )
         self.register_buffer('category_lookup', category_lookup.long(), persistent=True)
         classifier_dim = self.hidden_size + int(base.user_embedding.embedding_dim)
         self.category_head = nn.Linear(classifier_dim, int(num_categories))

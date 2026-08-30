@@ -1,16 +1,10 @@
-"""Strictly autoregressive core models for controlled next-POI experiments.
+"""Strictly autoregressive backbone and representation components for SeRMS.
 
-This module is intentionally independent from the legacy four-module SeRMS
-implementation.  It contains only the components needed to isolate:
-
-1. recurrent vs. Transformer sequence architecture;
-2. random vs. pretrained Transformer weights; and
-3. POI-only vs. category-aware fusion; and
-4. static catalog-only hierarchical spatial fusion.
-
-Every sequence encoder in this file is prefix-only.  Category and spatial
-fusion are position-wise, so information from positions after ``t`` cannot
-affect the representation or prediction at ``t``.
+The module provides recurrent and Transformer sequence encoders, category-aware
+controls, and hierarchical Geohash-prefix spatial fusion. Every sequence
+encoder is prefix-only. Category and spatial fusion are position-wise, so
+information from positions after ``t`` cannot affect the representation or
+prediction at ``t``.
 """
 
 from __future__ import annotations
@@ -49,12 +43,10 @@ class CausalGRUEncoder(nn.Module):
 
 
 class CausalPythiaEncoder(nn.Module):
-    """GPT-NeoX/Pythia encoder that delegates causal-mask creation to HF.
+    """GPT-NeoX/Pythia encoder using the complete Hugging Face causal forward path.
 
-    The legacy implementation called decoder layers directly with a four-
-    dimensional boolean matrix.  That bypassed ``GPTNeoXModel.forward`` and its
-    triangular mask preparation.  Here a standard two-dimensional padding mask
-    is supplied to the complete model, which combines it with the causal mask.
+    A standard two-dimensional padding mask is supplied to the complete model,
+    which combines it with the autoregressive causal mask.
     """
 
     def __init__(self, model_path: str, pretrained: bool = True):
@@ -139,8 +131,8 @@ class HierarchicalSpatialFusion(nn.Module):
     * ``mean`` gives all configured levels equal weight; and
     * ``attn`` learns input-conditioned weights over levels.
 
-    The module receives *cell IDs for complete geohash prefixes*.  It must not
-    be fed the legacy 12-element per-character base36 representation.
+    The module receives *cell IDs for complete Geohash prefixes* at the
+    configured spatial precision levels.
     """
 
     MODES = {"off", "single", "mean", "attn"}

@@ -1,4 +1,4 @@
-"""Reproducible strict LSTM/DeepMove runner for the SeRMS revision.
+"""Reproducible strict LSTM/DeepMove runner for the SeRMS benchmark.
 
 Training loads train/validation only. Checkpoint selection uses exact
 full-candidate validation MRR. Held-out test evaluation is intentionally kept

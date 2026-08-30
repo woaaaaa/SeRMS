@@ -1,0 +1,8 @@
+{
+  "dataset": "TKY",
+  "evidence_scope": "3-seed independently trained Full vs w/o TPM",
+  "metrics": ["Acc@1", "Acc@5", "Acc@20", "MRR"],
+  "full": [0.225398678, 0.444518531, 0.602517086, 0.326654183],
+  "wo_tpm": [0.219369895, 0.425043063, 0.572484303, 0.314878037],
+  "full_minus_wo_tpm": [0.006028783, 0.019475468, 0.030032783, 0.011776146]
+}
