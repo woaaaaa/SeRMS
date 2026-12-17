@@ -2,12 +2,12 @@
 
 Official reproducibility materials for **Semantic-Regularized Multi-Granularity Spatial Representation Learning for Next POI Recommendation (SeRMS)**.
 
-SeRMS combines four components for next-POI ranking:
+SeRMS explicitly captures the next-POI distribution of each user by decomposing its posterior into a personal prior and a part shared by all users. Two components provide these parts:
 
-- **MLGE**: multi-level coordinate-aligned geographic encoding;
-- **SDSM**: query-conditioned candidate semantic calibration;
-- **TPM**: personalized training-history log-lift prior;
-- **DIN**: shared-head latent intent routing and residual adaptation.
+TPM (training-history preference memory) computes the personal prior in closed form from shrunk visit counts;
+MLGE (multi-granularity geohash encoder) lets nearby POIs share representations through nested geohash cells.
+
+The prediction layer also contains a category score, and the trajectory encoder ends with a residual expert layer. In the code and in the records under audit/, these two parts keep their earlier names SDSM and DIN.
 
 This repository provides the result-producing SeRMS source, portable training/evaluation entry points, the common full-catalog evaluation protocol, baseline implementation/provenance records, dataset/split identities, run-level receipts, and machine-readable source data for the reported experiments.
 
